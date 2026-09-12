@@ -1,0 +1,68 @@
+{
+  "name": "@pushary/sdk",
+  "version": "1.1.1",
+  "description": "Pushary Web Push Notification SDK - Add push notifications to your website in minutes",
+  "author": "Pushary <business@pushary.com>",
+  "homepage": "https://pushary.com",
+  "bugs": {
+    "url": "https://github.com/Pushary/pushary-sdk/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./service-worker": {
+      "types": "./dist/service-worker.d.ts",
+      "import": "./dist/service-worker.js",
+      "require": "./dist/service-worker.cjs"
+    },
+    "./browser": "./dist/browser/pushary.global.js",
+    "./browser/service-worker": "./dist/browser/pushary-sw.global.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "push-notifications",
+    "web-push",
+    "service-worker",
+    "notifications",
+    "pwa",
+    "browser-notifications",
+    "pushary"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pushary/pushary-sdk.git"
+  }
+}
