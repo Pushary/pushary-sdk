@@ -1,6 +1,6 @@
 # @pushary/sdk
 
-Web Push Notification SDK for [Pushary](https://pushary.com) - Add push notifications to your website in minutes.
+Web push notification SDK for [Pushary](https://pushary.com/push-notifications?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme). Add push notifications to your website in minutes.
 
 [![npm version](https://img.shields.io/npm/v/@pushary/sdk.svg)](https://www.npmjs.com/package/@pushary/sdk)
 
@@ -34,7 +34,7 @@ pnpm add @pushary/sdk
 
 ### 1. Get your Site Key
 
-Sign up at [pushary.com](https://pushary.com) and create a site to get your site key.
+Sign up at [pushary.com](https://pushary.com/sign-up?from=push) and create a site. Onboarding gives you a site key for the browser and a full API key for your server. From the dashboard you send campaigns, build automated flows and read click analytics.
 
 ### 2. Add the Service Worker
 
@@ -284,7 +284,7 @@ import {
 
 Use HTTPS and feature detection (`isSupported()`) in current browsers. On iOS/iPadOS, Web Push requires 16.4 or later and a web app added to the Home Screen; request permission from a user interaction. See [WebKit’s requirements](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/).
 
-See [current plans and limits](https://pushary.com/pricing).
+Website plans start at $29 a month (Starter), and each starts with a 3-day trial. See [current plans and limits](https://pushary.com/pricing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme).
 
 ## Initialization and worker updates
 
@@ -300,9 +300,13 @@ MIT. See `LICENSE`.
 
 ## Links
 
-- [Documentation](https://pushary.com/docs)
-- [Dashboard](https://pushary.com/dashboard)
-- [Support](mailto:business@ralphnex.com)
+- [Push notifications for your website](https://pushary.com/push-notifications?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme)
+- [Documentation](https://pushary.com/docs/web-push?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme), including the [client SDK guide](https://pushary.com/docs/web-push/client-sdk/installation?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme)
+- [Pricing](https://pushary.com/pricing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme)
+- [Sign in to the dashboard](https://pushary.com/sign-in)
+- [Support](mailto:business@pushary.com)
+- Related: the [server SDK](https://github.com/Pushary/pushary-server) for campaigns and sends from your backend, and the [n8n node](https://github.com/Pushary/n8n-nodes-pushary)
+- Pushary also sends your AI agents' questions and approvals to your phone: [Pushary for AI agents](https://pushary.com/ai-agents?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-sdk&utm_content=readme)
 
 ## Contributing
 

@@ -1,9 +1,9 @@
 {
   "name": "@pushary/sdk",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Pushary Web Push Notification SDK - Add push notifications to your website in minutes",
   "author": "Pushary <business@pushary.com>",
-  "homepage": "https://pushary.com",
+  "homepage": "https://pushary.com/docs/web-push/client-sdk/installation",
   "bugs": {
     "url": "https://github.com/Pushary/pushary-sdk/issues"
   },
