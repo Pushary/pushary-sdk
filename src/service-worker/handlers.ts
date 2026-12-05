@@ -490,6 +490,7 @@ export const handlePushSubscriptionChange = async (
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         oldEndpoint: event.oldSubscription?.endpoint,
+        oldKeys: event.oldSubscription?.toJSON().keys,
         newSubscription: subscription.toJSON(),
       }),
       keepalive: true,
