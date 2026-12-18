@@ -114,6 +114,7 @@ export interface NotificationPayload {
   readonly actions?: ReadonlyArray<NotificationAction>
   readonly requireInteraction?: boolean
   readonly silent?: boolean
+  readonly silentAtNight?: boolean
   readonly tag?: string
   readonly renotify?: boolean
 }

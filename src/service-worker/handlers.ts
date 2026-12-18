@@ -65,6 +65,14 @@ export const parsePushPayload = (data: PushMessageData | null): PushPayload => {
   return parsed ?? { title: 'New Notification', body: data.text() }
 }
 
+const DEFAULT_VIBRATION: ReadonlyArray<number> = [100, 50, 100]
+
+const arrivesSilently = (payload: NotificationPayload): boolean =>
+  payload.silent === true || payload.silentAtNight === true
+
+const vibrationOf = (payload: NotificationPayload): { readonly vibrate?: number[] } =>
+  arrivesSilently(payload) ? {} : { vibrate: [...(payload.vibrate ?? DEFAULT_VIBRATION)] }
+
 export const buildNotificationOptions = (
   payload: NotificationPayload
 ): NotificationOptions & { data: NotificationData } => {
@@ -75,7 +83,7 @@ export const buildNotificationOptions = (
     icon: payload.icon ?? '/icon-192.png',
     image: payload.image,
     badge: payload.badge ?? '/badge-72.png',
-    vibrate: payload.vibrate ? [...payload.vibrate] : [100, 50, 100],
+    ...vibrationOf(payload),
     data: {
       url: notificationData.url ?? '/',
       notificationId: notificationData.notificationId,
@@ -87,9 +95,9 @@ export const buildNotificationOptions = (
     },
     actions: payload.actions as Array<{ action: string; title: string; icon?: string }> | undefined,
     requireInteraction: payload.requireInteraction ?? false,
-    silent: payload.silent ?? false,
+    silent: arrivesSilently(payload),
     tag: payload.tag ?? (notificationData.notificationId ? `pushary-${notificationData.notificationId}` : undefined),
-    renotify: payload.renotify ?? false,
+    renotify: !arrivesSilently(payload) && payload.renotify === true,
   } as NotificationOptions & { data: NotificationData }
 }
 
